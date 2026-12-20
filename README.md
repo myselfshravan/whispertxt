@@ -1,6 +1,8 @@
 # WhisperTxt
 
-Turn any audio or video into text, right in your browser. Free, open source, and you bring your own [Groq](https://groq.com) API key.
+[![CI](https://github.com/myselfshravan/whispertxt/actions/workflows/ci.yml/badge.svg)](https://github.com/myselfshravan/whispertxt/actions/workflows/ci.yml)
+
+**Turn any audio or video into text, right in your browser.** Free, open source, and you bring your own [Groq](https://groq.com) API key.
 
 **Use it at [whispertxt.vercel.app](https://whispertxt.vercel.app).**
 
@@ -28,6 +30,16 @@ You do not have to take that on trust. [`vercel.json`](vercel.json) sets a Conte
 Groq processes your audio under [its own terms](https://groq.com/privacy-policy).
 
 ## How it works
+
+```mermaid
+flowchart LR
+  F[Audio or video file] --> W[Web Worker:<br/>Mediabunny or ffmpeg.wasm]
+  W -->|16 kHz mono| C[5 min chunks<br/>2 s overlap, Opus]
+  C -->|3 at a time| G[Groq Whisper API]
+  G -->|words + segments| M[Merge at overlap seams]
+  M --> D[(IndexedDB)]
+  D --> UI[Player, word highlight,<br/>search, TXT/SRT/VTT/JSON]
+```
 
 1. A Web Worker decodes the file with [Mediabunny](https://mediabunny.dev), or [ffmpeg.wasm](https://ffmpegwasm.netlify.app) as a fallback, and resamples it to 16 kHz mono.
 2. Every 5 minutes of audio becomes a chunk with 2 seconds of overlap, encoded as 32 kbps Opus (or WAV where Opus encoding is not available).

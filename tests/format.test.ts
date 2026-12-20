@@ -57,6 +57,7 @@ it('formats durations for people', () => {
   expect(clock(65)).toBe('1:05')
   expect(clock(3725)).toBe('1:02:05')
   expect(humanDuration(42)).toBe('42 sec')
+  expect(humanDuration(59.6)).toBe('1 min')
   expect(humanDuration(3060)).toBe('51 min')
   expect(humanDuration(3900)).toBe('1 hr 5 min')
   expect(humanDuration(7200)).toBe('2 hr')
