@@ -65,7 +65,8 @@ export function clock(seconds: number): string {
 }
 
 export function humanDuration(seconds: number): string {
-  if (seconds < 60) return `${Math.round(seconds)} sec`
+  // Compare the rounded value so 59.6 reads "1 min", not "60 sec".
+  if (Math.round(seconds) < 60) return `${Math.round(seconds)} sec`
   const minutes = Math.round(seconds / 60)
   if (minutes < 60) return `${minutes} min`
   const rest = minutes % 60
